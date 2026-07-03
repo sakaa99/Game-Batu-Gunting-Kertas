@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Batu Gunting Kertas</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <main class="container">
+
+        <!-- Karakter besar sisi kiri dan kanan -->
+        <img 
+            class="side-character player-side" 
+            src="images/human-character.png" 
+            alt="Karakter player"
+        >
+
+        <img 
+            class="side-character cpu-side" 
+            src="images/cpu-character.png" 
+            alt="Karakter CPU"
+        >
+
+        <div class="game-content">
+            <section class="result_field">
+                <div class="result_images">
+                    <span class="user_result">
+                        <img class="hand-icon" src="images/rock-left.png" alt="Pilihan kamu">
+                    </span>
+
+                    <span class="cpu_result">
+                        <img class="hand-icon" src="images/rock-right.png" alt="Pilihan komputer">
+                    </span>
+                </div>
+
+                <div class="result">Let's Play !!</div>
+            </section>
+
+            <div class="scoreboard">
+                <div class="score">
+                    <span class="score-label">Player</span>
+                    <span class="score-value" id="playerScore">0</span>
+                </div>
+
+                <span class="score-divider">:</span>
+
+                <div class="score">
+                    <span class="score-label">CPU</span>
+                    <span class="score-value" id="cpuScore">0</span>
+                </div>
+            </div>
+
+            <div class="action-buttons">
+                <button class="music-btn" id="musicBtn" type="button">🔊 Musik</button>
+                <button class="reset-btn" id="resetScore">Reset Skor</button>
+            </div>
+
+            <section class="option_images">
+                <button class="option_image" data-choice="Rock">
+                    <img src="images/rock-removebg-preview.png" alt="Batu">
+                    <p>Batu</p>
+                </button>
+
+                <button class="option_image" data-choice="Paper">
+                    <img src="images/paper-removebg-preview.png" alt="Kertas">
+                    <p>Kertas</p>
+                </button>
+
+                <button class="option_image" data-choice="Scissors">
+                    <img src="images/scissors-removebg-preview.png" alt="Gunting">
+                    <p>Gunting</p>
+                </button>
+            </section>
+        </div>
+
+        <footer class="footer">
+            © 2026 Satria Akbar. All Rights Reserved.
+        </footer>
+
+    </main>
+
+    <script src="index.js"></script>
+</body>
+</html>
