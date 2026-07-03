@@ -1,27 +1,21 @@
 <!DOCTYPE html>
 <html lang="id">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Batu Gunting Kertas</title>
     <link rel="stylesheet" href="styles.css">
 </head>
+
 <body>
 
     <main class="container">
 
         <!-- Karakter besar sisi kiri dan kanan -->
-        <img 
-            class="side-character player-side" 
-            src="images/human-character.png" 
-            alt="Karakter player"
-        >
+        <img class="side-character player-side" src="images/human-character.png" alt="Karakter player">
 
-        <img 
-            class="side-character cpu-side" 
-            src="images/cpu-character.png" 
-            alt="Karakter CPU"
-        >
+        <img class="side-character cpu-side" src="images/cpu-character.png" alt="Karakter CPU">
 
         <div class="game-content">
             <section class="result_field">
@@ -54,7 +48,8 @@
 
             <div class="action-buttons">
                 <button class="music-btn" id="musicBtn" type="button">🔊 Musik</button>
-                <button class="reset-btn" id="resetScore">Reset Skor</button>
+                <button class="reset-btn" id="resetScore" type="button">Reset Skor</button>
+                <button class="character-btn" id="openCharacterModal" type="button">Pilih Karakter</button>
             </div>
 
             <section class="option_images">
@@ -73,6 +68,38 @@
                     <p>Gunting</p>
                 </button>
             </section>
+            <div class="character-modal" id="characterModal" aria-hidden="true">
+                <div class="character-modal-backdrop" data-close-modal></div>
+
+                <div class="character-modal-box">
+                    <div class="character-modal-header">
+                        <h2>Pilih Karakter</h2>
+                        <button class="close-modal-btn" type="button" data-close-modal>×</button>
+                    </div>
+
+                    <div class="character-list">
+                        <button class="character-card" type="button" data-character="images/chara1.png">
+                            <img src="images/chara1.png" alt="Karakter 1">
+                            <span>Character 1</span>
+                        </button>
+
+                        <button class="character-card" type="button" data-character="images/chara2.png">
+                            <img src="images/chara2.png" alt="Karakter 2">
+                            <span>Character 2</span>
+                        </button>
+
+                        <button class="character-card" type="button" data-character="images/chara3.png">
+                            <img src="images/chara3.png" alt="Karakter 3">
+                            <span>Character 3</span>
+                        </button>
+
+                        <button class="character-card" type="button" data-character="images/chara4.png">
+                            <img src="images/chara4.png" alt="Karakter 4">
+                            <span>Character 4</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
         </div>
 
         <footer class="footer">
@@ -83,4 +110,5 @@
 
     <script src="index.js"></script>
 </body>
+
 </html>

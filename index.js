@@ -104,3 +104,68 @@ options.forEach(option => {
         }, 500);
     });
 });
+
+const openCharacterModalBtn = document.getElementById("openCharacterModal");
+const characterModal = document.getElementById("characterModal");
+const closeModalButtons = document.querySelectorAll("[data-close-modal]");
+const characterCards = document.querySelectorAll(".character-card");
+const playerCharacter = document.querySelector(".player-side");
+
+function openCharacterModal() {
+    characterModal.classList.add("show");
+    characterModal.setAttribute("aria-hidden", "false");
+    document.body.classList.add("modal-open");
+}
+
+function closeCharacterModal() {
+    characterModal.classList.remove("show");
+    characterModal.setAttribute("aria-hidden", "true");
+    document.body.classList.remove("modal-open");
+}
+
+function setSelectedCharacterCard(characterSrc) {
+    characterCards.forEach(card => {
+        card.classList.remove("selected");
+
+        if (card.dataset.character === characterSrc) {
+            card.classList.add("selected");
+        }
+    });
+}
+
+function changePlayerCharacter(characterSrc) {
+    playerCharacter.src = characterSrc;
+    localStorage.setItem("selectedCharacter", characterSrc);
+    setSelectedCharacterCard(characterSrc);
+    closeCharacterModal();
+}
+
+openCharacterModalBtn.addEventListener("click", openCharacterModal);
+
+/* Karakter kiri juga bisa diklik untuk membuka modal */
+playerCharacter.addEventListener("click", openCharacterModal);
+
+closeModalButtons.forEach(button => {
+    button.addEventListener("click", closeCharacterModal);
+});
+
+characterCards.forEach(card => {
+    card.addEventListener("click", () => {
+        const selectedCharacter = card.dataset.character;
+        changePlayerCharacter(selectedCharacter);
+    });
+});
+
+document.addEventListener("keydown", event => {
+    if (event.key === "Escape") {
+        closeCharacterModal();
+    }
+});
+
+/* Menyimpan karakter terakhir yang dipilih */
+const savedCharacter = localStorage.getItem("selectedCharacter");
+
+if (savedCharacter) {
+    playerCharacter.src = savedCharacter;
+    setSelectedCharacterCard(savedCharacter);
+}
